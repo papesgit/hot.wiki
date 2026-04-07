@@ -1,5 +1,3 @@
-# Graphics Atlas Quickstart
-
 This page explains how to create an HTML atlas and use it in `HlaeObsTools`.
 
 ## What An Atlas Is
