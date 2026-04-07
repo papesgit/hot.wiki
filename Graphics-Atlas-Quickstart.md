@@ -148,16 +148,14 @@ function getTotalDamage(extras, steamId) {
 
 ## 7. Handle Triggers
 
-Atlases can react to triggers sent by `HlaeObsTools`.
+Atlases can react to animation in/out triggers sent by `HlaeObsTools`.
 
 Triggers are sent to:
 
 - an atlas, by atlas name
-- with a target string that is typically the region name
+- with a target string that is the region name
 
-In normal atlas usage, the `target` is what your JS switches on, and that usually corresponds to the region name used by the graphics instance.
-
-The easiest way is:
+The `target` is what your JS switches on, which is the region name used by the graphics instance:
 
 ```js
 window.hotTrigger = (action, target) => {
@@ -171,30 +169,12 @@ window.hotTrigger = (action, target) => {
 };
 ```
 
-Or listen for:
-
-```js
-document.addEventListener("hot:trigger", (e) => {
-  const { action, target } = e.detail || {};
-});
-```
-
 ## 8. Notify When A Trigger Finished
 
 If your atlas runs an animation and `HlaeObsTools` should know when it is done to automatically hide the instance, call:
 
-```js
-window.hotNotify.TriggerDone("animOut", "scoreboard");
 ```
-
-If needed, the fallback style is:
-
-```js
-CefSharp.PostMessage({
-  type: "hotNotify",
-  action: "animOut",
-  target: "scoreboard"
-});
+window.hotNotify.triggerDone("animOut", "scoreboard");
 ```
 
 ## Example Pattern
@@ -218,8 +198,8 @@ window.hotTrigger = (action, target) => {
     document.body.classList.remove("visible");
 
     setTimeout(() => {
-      if (window.hotNotify?.TriggerDone) {
-        window.hotNotify.TriggerDone("animOut", "scoreboard");
+      if (window.hotNotify?.triggerDone) {
+        window.hotNotify.triggerDone("animOut", "scoreboard");
       }
     }, 300);
   }
