@@ -1,5 +1,22 @@
 This page explains how to create an HTML atlas and use it in `HlaeObsTools`.
 
+## Graphics Overview
+
+The graphics feature renders HTML atlases in a separate producer process and exposes them to HLAE through shared D3D11 textures.
+
+Run `GfxProducerService.exe` on the game PC to use atlases.
+
+Current flow:
+
+1. **HlaeObsTools** connects to **GfxProducerService** over WebSocket.
+2. **HlaeObsTools** asks the producer to create one or more atlases.
+3. **GfxProducerService** loads the atlas HTML in CEF offscreen.
+4. CEF paints frames into a shared GPU texture.
+5. The producer returns the shared texture handle to **HlaeObsTools**.
+6. **HlaeObsTools** uses that handle with the HLAE graphics pipeline.
+7. When GSI updates arrive, **HlaeObsTools** forwards raw GSI JSON plus optional extras to the producer.
+8. The producer injects that data into every active atlas.
+
 ## What An Atlas Is
 
 An atlas is a single HTML page rendered by the graphics producer into a texture.
